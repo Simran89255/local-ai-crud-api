@@ -1,0 +1,18 @@
+[Unit]
+Description=Local AI CRUD API (FastAPI + Ollama)
+Wants=network-online.target
+After=network-online.target ollama.service
+
+[Service]
+Type=simple
+User=YOUR_LINUX_USERNAME
+Group=YOUR_LINUX_USERNAME
+WorkingDirectory=/opt/local-ai-crud
+EnvironmentFile=-/opt/local-ai-crud/.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/local-ai-crud/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
